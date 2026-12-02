@@ -46,7 +46,7 @@ npm run preview
 npm run deploy
 ```
 
-This builds the site and publishes `dist/` to the `switchbacksolutions-net` Cloudflare Worker. The Worker serves www.switchbacksolutions.net and redirects switchbacksolutions.net to www.
+This builds the site and publishes `dist/` to the `switchbacksolutions-net` Cloudflare Worker. The Worker serves https://www.switchbacksolutions.net and redirects the apex domain and HTTP requests there.
 
 ## Project Structure
 
