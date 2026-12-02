@@ -40,6 +40,14 @@ Preview the production build:
 npm run preview
 ```
 
+### Deploy
+
+```bash
+npm run deploy
+```
+
+This builds the site and publishes `dist/` to the `switchbacksolutions-net` Cloudflare Worker. The Worker serves www.switchbacksolutions.net and redirects switchbacksolutions.net to www.
+
 ## Project Structure
 
 ```

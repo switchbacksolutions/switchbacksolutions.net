@@ -1,0 +1,11 @@
+{
+  "name": "switchbacksolutions-net",
+  "account_id": "5fe3030272257aa39672ee45c7e4c4a7",
+  "compatibility_date": "2026-12-01",
+  "main": "worker.js",
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": true },
+  "routes": [
+    { "pattern": "www.switchbacksolutions.net", "custom_domain": true },
+    { "pattern": "switchbacksolutions.net", "custom_domain": true }
+  ]
+}
