@@ -12,12 +12,12 @@ test.describe('Homepage', () => {
   test('renders hero section with headline and CTA', async ({ page }) => {
     const hero = page.locator('.hero');
     await expect(hero).toBeVisible();
-    await expect(hero.getByRole('link', { name: /work with me/i })).toBeVisible();
+    await expect(hero.getByRole('link', { name: /work with us/i })).toBeVisible();
   });
 
   test('navigation links are present', async ({ page }) => {
     // On desktop: visible in header. On mobile: visible in hero. Check page-level.
-    await expect(page.getByRole('link', { name: /work with me/i }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: /work with us/i }).first()).toBeVisible();
   });
 
   test('about section is present', async ({ page }) => {
@@ -33,11 +33,11 @@ test.describe('Homepage', () => {
 
   test('who-we-work-with section is present', async ({ page }) => {
     await expect(page.locator('#work')).toBeVisible();
-    await expect(page.locator('#work h2')).toContainText(/Who I Work With/i);
+    await expect(page.locator('#work h2')).toContainText(/Who We Work With/i);
   });
 
   test('hero CTA links to contact page', async ({ page }) => {
-    const cta = page.locator('.hero').getByRole('link', { name: /work with me/i });
+    const cta = page.locator('.hero').getByRole('link', { name: /work with us/i });
     await expect(cta).toHaveAttribute('href', /\/contact/);
   });
 
