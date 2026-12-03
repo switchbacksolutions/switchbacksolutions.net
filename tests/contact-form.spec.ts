@@ -25,11 +25,10 @@ test.describe('Contact form', () => {
     await expect(botField).toBeHidden();
   });
 
-  test('form has Netlify attributes', async ({ page }) => {
+  test('form posts to the contact endpoint', async ({ page }) => {
     const form = page.locator('#contact-form');
-    await expect(form).toHaveAttribute('data-netlify', 'true');
     await expect(form).toHaveAttribute('method', 'POST');
-    await expect(form.locator('input[name="form-name"]')).toHaveValue('contact');
+    await expect(form.locator('input[name="bot-field"]')).toHaveCount(1);
   });
 
   test('required fields block submission when empty', async ({ page }) => {
@@ -40,7 +39,6 @@ test.describe('Contact form', () => {
   });
 
   test('shows success state after valid submission', async ({ page }) => {
-    // Intercept the Netlify form POST and return a 200
     await page.route('/contact', async (route) => {
       if (route.request().method() === 'POST') {
         await route.fulfill({ status: 200, body: 'OK' });

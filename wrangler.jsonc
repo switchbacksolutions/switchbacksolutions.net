@@ -4,6 +4,13 @@
   "compatibility_date": "2026-12-01",
   "main": "worker.js",
   "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": true },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "hello@switchbacksolutions.net",
+      "allowed_sender_addresses": ["contact-form@switchbacksolutions.net"]
+    }
+  ],
   "routes": [
     { "pattern": "www.switchbacksolutions.net", "custom_domain": true },
     { "pattern": "switchbacksolutions.net", "custom_domain": true }
