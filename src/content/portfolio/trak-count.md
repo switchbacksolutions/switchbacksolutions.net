@@ -1,8 +1,8 @@
 ---
-title: "Trak Count Trail Counter"
+title: "TrakCount — Trail and Public Space Counts"
 client: "Switchback Solutions (Internal Product)"
-description: "A battery-powered, privacy-first trail counter that classifies trail users on-device and reports counts to a web dashboard."
-fullDescription: "Trail organizations need usage data for grants and maintenance planning, but commercial counters cost $500–$1,500 per unit. Trak Count is our answer: a battery-powered, privacy-first counter that runs detection and classification on the device itself, so no personally identifiable images ever leave it. Counts flow to a web dashboard that trail organizations can use to make their case. We are currently seeking pilot partners."
+description: "TrakCount by Switchback Solutions uses on-device AI for trail and public space counts, with solar or wired power and an LTE web dashboard."
+fullDescription: "TrakCount by Switchback Solutions provides counts for grants and reporting on trails and in public spaces. On-device AI processes the camera view. Only anonymous counts leave the device. People counting is ready today. Hiker, cyclist, and equestrian classification is in pilot testing with partners. The model is still training. We work with active Community Partners, including one going live in January 2027."
 categories:
   - Product
   - Hardware
@@ -27,32 +27,32 @@ url: "https://switchbacksolutions.net/trail-counter"
 featured: false
 ---
 
-## Key Achievements
+## Available Now
 
-### On-Device Detection and Classification
+TrakCount by Switchback Solutions supports grants, funding reports, and planning for trail organizations and public spaces. People counting is ready today, using our most mature model.
 
-Firmware for an **ESP32-S3** board with an OV5640 camera does the counting where the trail is:
+- On-device AI counts people from the camera view. Only anonymous counts leave the device.
+- Built-in LTE sends counts to a web dashboard in real time where cellular coverage is available. No field visits are needed to retrieve data. Maintenance visits can still be necessary.
+- Over-the-air updates deliver device software remotely.
+- Solar or wired power supports the installation. The solar battery lasts a season or more.
+- The weatherproof field enclosure is about 4 × 4 × 2 inches. It is field tested, not certified.
 
-- Detects and classifies trail users as pedestrians, cyclists, or equestrians
-- Triggers on PIR motion, on a schedule, or from external input
-- Keeps every image on the device, so no personally identifiable images leave it
+## Counting Modes
 
-### Connectivity for Remote Trails
+- **Trail counting:** Counts for grants, stewardship reporting, and comparisons before and after trail work.
+- **Line/entry counting:** Crossings at doors, gates, field edges, and pump track drop-ins. Entry crossings are not deduplicated unique visitors. Repeat crossings count again.
+- **Area occupancy:** An elevated camera reports how many people are present over time. Occupancy and unique-visitor totals are different measures.
 
-Trailheads rarely have good coverage, so the counter supports several ways to report:
+Many sites use both occupancy and line/entry counts. We help choose placement for the metric a funder requires.
 
-- WiFi
-- CAT1 LTE
-- Long-range HaLow
+## In Pilot Testing
 
-### Dashboard and Data Pipeline
+Hiker, cyclist, and equestrian classification is **in pilot testing with partners**. The model is still training, not finished.
 
-A dashboard monorepo turns raw counts into something a trail organization can use:
+## Coming Next — Not Available Yet
 
-- Counts arrive over **MQTT** and are stored in **Supabase**
-- A **Fastify** API serves the data to a **Next.js** dashboard
-- Test coverage with Vitest, Playwright, Supertest, and Testcontainers
+Bluetooth and phone-app download, longer on-device storage for no-cell sites, and an on-site calibration routine are coming. Combined counts across multiple cameras at one site are also coming. The current shared dashboard does not combine those counts.
 
-## Impact
+## Community Partners
 
-Trak Count aims to give trail organizations the usage data they need for grants and maintenance at a fraction of what commercial counters cost. We are looking for pilot partners. Learn more on the [trail counter page](/trail-counter).
+We work with active Community Partners, including one going live in January 2027. Learn more about [TrakCount](/trail-counter) or [discuss your site](/contact).

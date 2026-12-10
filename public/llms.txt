@@ -8,10 +8,10 @@
 - [AI-First Product Development](https://switchbacksolutions.net/): Building products from the ground up with AI embedded from the start — not retrofitted later. For founders without a tech team who need a technical partner to move fast, stay lean, and make smart bets about what to build.
 - [AI Strategy & Implementation](https://switchbacksolutions.net/): For companies with an existing team and a specific AI goal. Identify the right problems for AI to solve, architect the right solution, and execute through to production. No proof-of-concepts that never ship.
 
-## Trails Products
+## Trail and Public Space Products
 
 - [Trails Overview](https://switchbacksolutions.net/trails) | [Markdown](https://switchbacksolutions.net/trails.md): Technology built for trail organizations — land conservancies, mountain bike groups, and trail advocates.
-- [Trak Count — Trail Counter](https://switchbacksolutions.net/trail-counter) | [Markdown](https://switchbacksolutions.net/trail-counter.md): Affordable, battery-powered, privacy-first trail usage counter built on open hardware. Grant-ready data at a fraction of the cost of commercial units.
+- [TrakCount by Switchback Solutions](https://switchbacksolutions.net/trail-counter) | [Markdown](https://switchbacksolutions.net/trail-counter.md): Counts for grants and reporting on trails and in public spaces. On-device AI processes the camera view. Only anonymous counts leave the device. Solar or wired power, weatherproof field enclosure, and built-in LTE to a real-time web dashboard where cellular coverage is available. People counting is ready today. Hiker, cyclist, and equestrian classification is in pilot testing with partners. The model is still training. Three modes: trail counting, line/entry counting, and area occupancy. Occupancy measures people present over time. Entry crossings are not deduplicated unique visitors; repeat crossings count again. Bluetooth/phone-app download, longer on-device storage for no-cell sites, on-site calibration, and combined counts across cameras at one site are coming, not available yet. The current shared dashboard does not combine counts. Active Community Partners include one going live in January 2027. [Discuss your site](https://switchbacksolutions.net/contact).
 - [Trail Websites](https://switchbacksolutions.net/trail-websites) | [Markdown](https://switchbacksolutions.net/trail-websites.md): Websites built for trail discovery and donor conversion — filterable trail browsing, fundraising-first structure, low hosting costs.
 
 ## About

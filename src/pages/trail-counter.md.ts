@@ -2,47 +2,141 @@ import type { APIRoute } from 'astro';
 
 export const GET: APIRoute = () => {
   const content = `---
-title: "Trak Count — Affordable Trail Counters"
-description: "Trak Count is a battery-powered, privacy-first trail counter built on open hardware. Affordable trail usage data for grants, maintenance, and stewardship reporting."
+title: "TrakCount — Trail and Public Space Counts — by Switchback Solutions"
+description: "TrakCount by Switchback Solutions counts people for grants and reporting on trails and in public spaces. On-device AI, anonymous counts, LTE, and solar or wired power."
 url: "https://www.switchbacksolutions.net/trail-counter"
 ---
 
-# Know Who's Using Your Trails — Without Breaking the Budget
+by Switchback Solutions
 
-Trail usage data is how you win grants, justify maintenance, and make the case for new infrastructure. Trak Count makes it affordable.
+# TrakCount: Counts for the Places You Care For
 
-[Become a Pilot Partner](https://www.switchbacksolutions.net/contact)
+Support grants, funding reports, and everyday decisions with counts from trails and public spaces. TrakCount processes camera views on the device. Only anonymous counts leave the device.
 
-## About Trak Count: Affordable Data. Formats You Can Actually Use.
+[Discuss Your Site](https://www.switchbacksolutions.net/contact)
 
-Commercial trail counters cost $500–$1,500 per unit, and the data is usually locked in a proprietary dashboard you have to keep paying for.
+## Where Do You Need Counts?
 
-Trak Count is built on affordable, open hardware — battery-powered, weather-resistant, and deployable by volunteers. It detects and logs trail user counts without capturing any personally identifiable information.
+[Trail Organizations](#trail-organizations)
 
-The data comes to you in formats you can actually use: spreadsheets, simple dashboards, grant-ready reports.
+[Public Spaces](#public-spaces)
 
-## Features
+<a id="privacy"></a>
 
-- **Grant-ready data**: Usage counts, seasonal patterns, and trend reports built for funding applications
-- **Stewardship evidence**: Demonstrate trail demand to justify maintenance, signage, and infrastructure investment
-- **Battery-powered**: No wiring or power source required — deployable by volunteers anywhere on the trail
-- **IP67 waterproof**: Fully sealed enclosure withstands rain, mud, and submersion — built to stay in the field year-round
-- **Privacy-first**: Anonymous counts only — no photos, no tracking, no personally identifiable information
-- **Fraction of the cost**: Open hardware keeps unit cost well below commercial alternatives
-- **Always connected**: Built-in cellular modem transmits counts in realtime — no manual retrieval, no site visits to pull data
-- **Mounts anywhere**: Multiple mounting points and a range of mount options — attach to posts, trees, signs, or trail infrastructure of any size
+## Privacy: Only Anonymous Counts Leave the Device
 
-## How It Works
+Families, trail users, and visitors to public spaces need to understand what a camera-based counter does. TrakCount uses on-device AI to process the camera view and count people. Only anonymous counts leave the device.
 
-1. **Deploy**: A volunteer mounts the weatherproof unit at the trailhead. Battery-powered — no wiring, no power source needed.
-2. **Count**: The sensor detects passing trail users and logs anonymous counts with timestamps. No photos, no tracking.
-3. **Report**: Data syncs to a simple dashboard. Export usage summaries, seasonal trends, and peak-use charts whenever you need them.
+<a id="trail-organizations"></a>
 
-## Pilot Program
+Trail Organizations
 
-Now seeking pilot partners. We're looking for 2–3 organizations to deploy units on real trails — in exchange for early access pricing and direct input on the product roadmap.
+## Evidence for Grants and Trail Stewardship
 
-[Become a Pilot Partner](https://www.switchbacksolutions.net/contact)
+Use trail counts to support grant applications and reporting, and to show land managers, municipalities, and tourism boards how trails are used. Compare use before and after a trail rebuild.
+
+TrakCount is for trail coalitions, mountain biking and hiking advocacy groups, stewardship nonprofits, land trusts, and parks departments. Many depend on volunteers and grants, with monitoring budgets in the hundreds per year, not thousands. We start with the reporting needs and budget your organization has.
+
+### Count Use Beyond Activity Apps
+
+Strava estimates can give an incomplete picture of trail use. Counts at the trail add evidence beyond people who record an activity. Line/entry counting can also count laps on pump tracks and lappable flow trails.
+
+Volume alone cannot tell you who uses a trail. Hiker, cyclist, and equestrian classification is **in pilot testing with partners**. The model is still training, not finished.
+
+### Retrieve Data Without a Trip to the Counter
+
+Retrieving data from a hidden counter with a laptop or dock can reveal its location. Manual downloads can also introduce errors and gaps. With cellular coverage, built-in LTE sends counts to a web dashboard in real time, so no field visits are needed to retrieve data. Maintenance visits can still be necessary.
+
+When choosing a counter, consider what volume-only infrared sensors can answer, the trail-bed cuts needed for loops, the cost of classifiers, and visits for battery swaps. If a dashboard makes reporting difficult, counts alone do not solve the problem. TrakCount brings counts into a web dashboard for your team to use.
+
+### Fit the Installation to the Trail
+
+Mount TrakCount on a tree around 10 feet high, angled down past the trailhead. No trail-bed work is needed. The low-profile enclosure looks like generic field equipment. Choose a position that keeps it discreet while maintaining a clear camera view.
+
+Solar power supports seasonal installs without mains power. The solar battery lasts a season or more. Wired power is also available.
+
+<a id="public-spaces"></a>
+
+Public Spaces
+
+## Counts for Funders and Annual Reports
+
+Show funders how people use your public space, support grant applications, and add evidence to annual reports. People counting is ready today, using our most mature model.
+
+TrakCount serves cities and towns, parks and recreation teams, downtown associations, outdoor art and museum grounds, event venues, and community nonprofits.
+
+Unstaffed outdoor grounds can be open 24/7, with no single entrance. Plazas, greens, parks, sculpture fields, and festival grounds need a different counting approach from building doors, gates, or field edges. Outdoor spaces and entrances use the same system and web dashboard.
+
+### Choose the Metric Your Funder Needs
+
+**Area occupancy:** An elevated camera reports how many people are present over time. This shows how a space is used throughout the day.
+
+**Line/entry counting:** A camera at a door, gate, or field edge counts crossings for visit totals. Entry crossings are not deduplicated unique visitors. Repeat crossings count again.
+
+Many sites use both. Occupancy and unique-visitor totals are different measures. We help you choose placement for the metric your funder requires and explain what the counts can answer.
+
+### Plan for Everyday Use and Events
+
+Use peak times and event turnout to plan staffing, programming, and maintenance. Replace hand tallies and manual attendance compiling with counts in the web dashboard.
+
+Mount cameras under eaves or on existing posts and poles. Solar power works without mains power. Cameras can move from year to year as layouts and installations change.
+
+<a id="available-now"></a>
+
+TrakCount by Switchback Solutions
+
+## Available Now
+
+**On-device people counting**
+AI counts people from the camera view on the device. Only anonymous counts leave the device.
+
+**Built-in LTE**
+Counts reach the web dashboard in real time. Cellular coverage is required.
+
+**Over-the-air updates**
+Device software can receive updates remotely.
+
+**Solar or wired power**
+The solar battery lasts a season or more. Use wired power where it suits the site.
+
+**Weatherproof field enclosure**
+Field tested, not certified.
+
+**Compact installation**
+The enclosure is about 4 × 4 × 2 inches.
+
+<a id="counting-modes"></a>
+
+## Three Counting Modes
+
+**Trail counting** Count use along a trail. Hiker, cyclist, and equestrian classification is in pilot testing with partners.
+
+**Line/entry counting** Count crossings at doors, gates, field edges, or pump track drop-ins. Repeat crossings count again.
+
+**Area occupancy** Use an elevated camera to count how many people are present over time.
+
+<a id="coming-next"></a>
+
+## Coming Next — Not Available Yet
+
+**For sites without cell coverage:** Bluetooth and phone-app download, with longer on-device storage, are coming. The current LTE service requires cellular coverage.
+
+**On-site calibration:** A calibration routine is coming to help set up the counter at its location.
+
+**Combined counts:** Combining counts across multiple cameras at one site is coming. A shared dashboard is available now, but it does not yet combine those counts.
+
+<a id="community-partners"></a>
+
+**Active Community Partners**
+We work with active Community Partners, including one going live in January 2027. Their field experience helps guide TrakCount's development.
+
+[Discuss Your Site](https://www.switchbacksolutions.net/contact)
+
+## Let's Talk About Your Site
+
+Tell us what you need to report, where you want to count, and what power and cellular coverage are available. We can discuss placement and the right counting mode.
+
+[Get in Touch](https://www.switchbacksolutions.net/contact)
 `;
 
   return new Response(content, {
