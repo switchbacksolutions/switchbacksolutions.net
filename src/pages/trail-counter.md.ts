@@ -11,21 +11,32 @@ by Switchback Solutions
 
 # TrakCount: Counts for the Places You Care For
 
-Support grants, funding reports, and everyday decisions with counts from trails and public spaces. TrakCount processes camera views on the device. Only anonymous counts leave the device.
+TrakCount counts people on trails and in public spaces. For grant-funded organizations, volunteer teams, and program staff, those counts support funding reports and everyday decisions.
 
-[Discuss Your Site](https://www.switchbacksolutions.net/contact)
+[Talk to Us About Your Site](https://www.switchbacksolutions.net/contact)
 
 ## Where Do You Need Counts?
 
 [Trail Organizations](#trail-organizations)
-
 [Public Spaces](#public-spaces)
 
 <a id="privacy"></a>
 
-## Privacy: Only Anonymous Counts Leave the Device
+## Privacy: What Happens to Images?
 
-Families, trail users, and visitors to public spaces need to understand what a camera-based counter does. TrakCount uses on-device AI to process the camera view and count people. Only anonymous counts leave the device.
+### Is this a Flock camera?
+
+No. This is TrakCount by Switchback Solutions, a people counter. It does not use face recognition or track individuals.
+
+In standard operation, images are processed on the device and held only for the few seconds needed to count. No video is streamed or stored. Only anonymous counts are sent.
+
+**Pilot/data-partner exception:** Pilot/data-partner sites may retain images under a written privacy agreement solely to improve the model. This is an exception to standard counts-only operation.
+
+Families, trail users, and public-space visitors deserve a clear explanation of the installation. [TrakCount privacy policy — coming](#privacy-policy-pending).
+
+<a id="privacy-policy-pending"></a>
+
+**Privacy policy coming.** The product privacy policy is not published yet. The TrakCount team must provide it before this link can point to a policy.
 
 <a id="trail-organizations"></a>
 
@@ -39,7 +50,7 @@ TrakCount is for trail coalitions, mountain biking and hiking advocacy groups, s
 
 ### Count Use Beyond Activity Apps
 
-Strava estimates can give an incomplete picture of trail use. Counts at the trail add evidence beyond people who record an activity. Line/entry counting can also count laps on pump tracks and lappable flow trails.
+Strava estimates can give an incomplete picture of trail use. Counts at the trail add evidence beyond people who record an activity. For example, place a counting line at a pump track drop-in or across a lappable flow trail. Each crossing counts again, so repeated laps are part of the total.
 
 Volume alone cannot tell you who uses a trail. Hiker, cyclist, and equestrian classification is **in pilot testing with partners**. The model is still training, not finished.
 
@@ -67,6 +78,10 @@ TrakCount serves cities and towns, parks and recreation teams, downtown associat
 
 Unstaffed outdoor grounds can be open 24/7, with no single entrance. Plazas, greens, parks, sculpture fields, and festival grounds need a different counting approach from building doors, gates, or field edges. Outdoor spaces and entrances use the same system and web dashboard.
 
+### An Open-Air Art Space, Inside and Out
+
+For example, an open-air art space could use an elevated camera for occupancy across its grounds. A camera at a building entrance could count crossings. Staff can see both in the same dashboard and use the right measure for each report.
+
 ### Choose the Metric Your Funder Needs
 
 **Area occupancy:** An elevated camera reports how many people are present over time. This shows how a space is used throughout the day.
@@ -81,6 +96,16 @@ Use peak times and event turnout to plan staffing, programming, and maintenance.
 
 Mount cameras under eaves or on existing posts and poles. Solar power works without mains power. Cameras can move from year to year as layouts and installations change.
 
+<a id="how-it-works"></a>
+
+## How It Works
+
+**Mount** Choose the view for your reporting needs. Mount on a tree, existing post or pole, or under eaves. Use solar or wired power.
+
+**Count on the Device** AI processes images on the device. In standard operation, only anonymous counts are sent. Pilot/data-partner sites may retain images under a written privacy agreement solely to improve the model.
+
+**Use the Dashboard** Built-in LTE sends counts to your web dashboard in real time where cellular coverage is available. Use them for grants, reports, and planning.
+
 <a id="available-now"></a>
 
 TrakCount by Switchback Solutions
@@ -88,7 +113,7 @@ TrakCount by Switchback Solutions
 ## Available Now
 
 **On-device people counting**
-AI counts people from the camera view on the device. Only anonymous counts leave the device.
+AI counts people from the camera view on the device. See the shared privacy section for standard operation and the pilot/data-partner image exception.
 
 **Built-in LTE**
 Counts reach the web dashboard in real time. Cellular coverage is required.
@@ -127,16 +152,74 @@ The enclosure is about 4 × 4 × 2 inches.
 
 <a id="community-partners"></a>
 
-**Active Community Partners**
+## Become a Community Partner
+
+### Current Offer for Early Customers
+
+Community Partners sign up for one year of service. The first device is free, a $400 value. Additional devices are $200 each. Talk to us about the service cost for your site.
+
 We work with active Community Partners, including one going live in January 2027. Their field experience helps guide TrakCount's development.
 
-[Discuss Your Site](https://www.switchbacksolutions.net/contact)
+### Optional Free 3-Month Data-Partner Pilot
+
+Try before you buy, with limited availability. This option is for organizations that allow training data under a written privacy agreement. Pilot/data-partner sites may retain images solely to improve the model. Taking part is optional.
+
+### Standard Pricing — Coming
+
+Future standard pricing is about $400 per device plus a monthly service fee covering cellular, the dashboard, and updates. Volume discounts are planned. This future pricing is separate from the current Community Partner offer.
+
+The monthly service amount is not yet confirmed. Talk to us about your budget and site before making a commitment.
+
+**Start with a Conversation**
+Tell us what you need to report. We can discuss which counting mode and offer fit your organization.
+
+[Become a Community Partner](https://www.switchbacksolutions.net/contact)
+
+<a id="faq"></a>
+
+## Frequently Asked Questions
+
+### What if there is no cell signal?
+
+The current LTE service requires cellular coverage. Bluetooth and phone-app download with longer on-device storage are coming, not available now. Talk to us about coverage before choosing a site.
+
+### How does it get power in shade?
+
+We assess solar exposure and placement with you. Wired power is an option where available. We need to assess your site before recommending solar in shade.
+
+### What about winter and snow?
+
+Bike trails typically use spring-to-fall installs. For winter use, we need to assess power, snow, and the camera view at your site. The enclosure is field tested, not certified.
+
+### Who owns the data?
+
+Customers own their data. If you choose a data-partner pilot, a written privacy agreement covers training data retained solely to improve the model.
+
+### Do we need land-manager or property-owner permission?
+
+You are responsible for site permission and local privacy rules. We help with the paperwork. Discuss the installation with your land manager or property owner before mounting a device.
+
+### Is this a surveillance camera?
+
+TrakCount counts people. It does not use face recognition or track individuals. In standard operation, images stay on the device for only the few seconds needed to count. No video is streamed or stored. Only anonymous counts are sent. Pilot/data-partner sites may retain images under a written privacy agreement solely to improve the model.
+
+### How is occupancy different from visitor totals?
+
+Occupancy measures how many people are present over time. Line/entry counting measures crossings for visit totals. Repeat crossings count again, so these are not deduplicated unique-visitor totals. Many sites use both measures. We help choose placement for your funder's required metric.
+
+### Can we use it indoors?
+
+We can discuss indoor entry counting at building doors. We assess camera placement, power, and cellular coverage for the entrance you want to count.
+
+### Can we use it internationally?
+
+We fit the right cellular modem for your country. Talk to us about your location so we can assess cellular coverage and site needs.
 
 ## Let's Talk About Your Site
 
 Tell us what you need to report, where you want to count, and what power and cellular coverage are available. We can discuss placement and the right counting mode.
 
-[Get in Touch](https://www.switchbacksolutions.net/contact)
+[Talk to Us About Your Site](https://www.switchbacksolutions.net/contact)
 `;
 
   return new Response(content, {

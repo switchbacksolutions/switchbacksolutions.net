@@ -15,7 +15,7 @@ Two products, one focus: helping land conservancies, mountain bike groups, and t
 
 ### [TrakCount — Trail Counter](https://www.switchbacksolutions.net/trail-counter)
 
-TrakCount by Switchback Solutions provides counts for grants and reporting on trails and in public spaces. On-device AI processes the camera view. Only anonymous counts leave the device. People counting is ready today. Hiker, cyclist, and equestrian classification is in pilot testing with partners. The model is still training.
+TrakCount by Switchback Solutions provides counts for grants and reporting on trails and in public spaces. On-device AI processes the camera view. In standard operation, only anonymous counts leave the device. Pilot/data-partner sites may retain images under a written privacy agreement solely to improve the model. People counting is ready today. Hiker, cyclist, and equestrian classification is in pilot testing with partners. The model is still training.
 
 Features: Solar or wired power · Weatherproof field enclosure · LTE with cellular coverage · Web dashboard
 

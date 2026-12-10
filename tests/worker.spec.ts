@@ -35,6 +35,7 @@ test.describe('contact worker', () => {
     expect(env.sent[0].to).toBe('hello@switchbacksolutions.net');
     expect(env.sent[0].replyTo).toEqual({ email: 'jane@example.com', name: 'Jane Bcc: x' });
     expect(env.sent[0].subject).not.toMatch(/[\r\n]/);
+    expect(env.sent[0].text).toBe('Name: Jane Bcc: x\nEmail: jane@example.com\n\nHi');
   });
 
   test('drops honeypot submissions silently', async () => {
@@ -48,6 +49,29 @@ test.describe('contact worker', () => {
     const env = makeEnv();
     const res = await worker.fetch(post({ name: 'Jane', email: 'nope', message: 'Hi' }), env);
     expect(res.status).toBe(400);
+    expect(env.sent).toHaveLength(0);
+  });
+
+  test('accepts an empty optional track without changing the message', async () => {
+    const env = makeEnv();
+    const res = await worker.fetch(post({ name: 'Jane', email: 'jane@example.com', message: 'Hi', track: '' }), env);
+    expect(res.status).toBe(200);
+    expect(env.sent[0].text).toBe('Name: Jane\nEmail: jane@example.com\n\nHi');
+  });
+
+  test('rejects unlisted and injected track values without sending', async () => {
+    for (const track of ['unknown', 'trail\r\nBcc: other@example.com', 'public-spaces' + 'x'.repeat(200)]) {
+      const env = makeEnv();
+      const res = await worker.fetch(post({ name: 'Jane', email: 'jane@example.com', message: 'Hi', track }), env);
+      expect(res.status).toBe(400);
+      expect(env.sent).toHaveLength(0);
+    }
+  });
+
+  test('keeps the honeypot check before track validation', async () => {
+    const env = makeEnv();
+    const res = await worker.fetch(post({ name: 'Bot', email: 'bot@example.com', message: 'Hi', track: 'unknown', 'bot-field': 'spam' }), env);
+    expect(res.status).toBe(200);
     expect(env.sent).toHaveLength(0);
   });
 

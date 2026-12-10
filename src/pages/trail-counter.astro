@@ -16,8 +16,8 @@ import Footer from '../components/Footer.astro';
       <div class="hero-text">
         <p class="eyebrow">by Switchback Solutions</p>
         <h1 class="hero-title">TrakCount: Counts for the Places You Care For</h1>
-        <p class="hero-subtitle">Support grants, funding reports, and everyday decisions with counts from trails and public spaces. TrakCount processes camera views on the device. Only anonymous counts leave the device.</p>
-        <a href="/contact" class="cta-button">Discuss Your Site &rarr;</a>
+        <p class="hero-subtitle">TrakCount counts people on trails and in public spaces. For grant-funded organizations, volunteer teams, and program staff, those counts support funding reports and everyday decisions.</p>
+        <a href="/contact" class="cta-button">Talk to Us About Your Site &rarr;</a>
       </div>
       <div class="hero-image">
         <img
@@ -41,9 +41,17 @@ import Footer from '../components/Footer.astro';
 
     <section id="privacy" class="section product-spotlight-section">
       <div class="container">
-        <h2 class="product-heading">Privacy: Only Anonymous Counts Leave the Device</h2>
+        <h2 class="product-heading">Privacy: What Happens to Images?</h2>
         <div class="prose-block">
-          <p>Families, trail users, and visitors to public spaces need to understand what a camera-based counter does. TrakCount uses on-device AI to process the camera view and count people. Only anonymous counts leave the device.</p>
+          <h3>Is this a Flock camera?</h3>
+          <p>No. This is TrakCount by Switchback Solutions, a people counter. It does not use face recognition or track individuals.</p>
+          <p>In standard operation, images are processed on the device and held only for the few seconds needed to count. No video is streamed or stored. Only anonymous counts are sent.</p>
+          <p><strong>Pilot/data-partner exception:</strong> Pilot/data-partner sites may retain images under a written privacy agreement solely to improve the model. This is an exception to standard counts-only operation.</p>
+          <p>Families, trail users, and public-space visitors deserve a clear explanation of the installation. <a href="#privacy-policy-pending">TrakCount privacy policy — coming</a>.</p>
+          <div id="privacy-policy-pending" class="pending-notice" tabindex="-1" role="note" aria-label="Privacy policy pending">
+            <!-- TODO: The owner must approve a product privacy policy before a policy URL can be published. -->
+            <p><strong>Privacy policy coming.</strong> The product privacy policy is not published yet. The TrakCount team must provide it before this link can point to a policy.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -56,7 +64,7 @@ import Footer from '../components/Footer.astro';
           <p class="lead">Use trail counts to support grant applications and reporting, and to show land managers, municipalities, and tourism boards how trails are used. Compare use before and after a trail rebuild.</p>
           <p>TrakCount is for trail coalitions, mountain biking and hiking advocacy groups, stewardship nonprofits, land trusts, and parks departments. Many depend on volunteers and grants, with monitoring budgets in the hundreds per year, not thousands. We start with the reporting needs and budget your organization has.</p>
           <h3>Count Use Beyond Activity Apps</h3>
-          <p>Strava estimates can give an incomplete picture of trail use. Counts at the trail add evidence beyond people who record an activity. Line/entry counting can also count laps on pump tracks and lappable flow trails.</p>
+          <p>Strava estimates can give an incomplete picture of trail use. Counts at the trail add evidence beyond people who record an activity. For example, place a counting line at a pump track drop-in or across a lappable flow trail. Each crossing counts again, so repeated laps are part of the total.</p>
           <p>Volume alone cannot tell you who uses a trail. Hiker, cyclist, and equestrian classification is <strong>in pilot testing with partners</strong>. The model is still training, not finished.</p>
           <h3>Retrieve Data Without a Trip to the Counter</h3>
           <p>Retrieving data from a hidden counter with a laptop or dock can reveal its location. Manual downloads can also introduce errors and gaps. With cellular coverage, built-in LTE sends counts to a web dashboard in real time, so no field visits are needed to retrieve data. Maintenance visits can still be necessary.</p>
@@ -76,6 +84,8 @@ import Footer from '../components/Footer.astro';
           <p class="lead">Show funders how people use your public space, support grant applications, and add evidence to annual reports. People counting is ready today, using our most mature model.</p>
           <p>TrakCount serves cities and towns, parks and recreation teams, downtown associations, outdoor art and museum grounds, event venues, and community nonprofits.</p>
           <p>Unstaffed outdoor grounds can be open 24/7, with no single entrance. Plazas, greens, parks, sculpture fields, and festival grounds need a different counting approach from building doors, gates, or field edges. Outdoor spaces and entrances use the same system and web dashboard.</p>
+          <h3>An Open-Air Art Space, Inside and Out</h3>
+          <p>For example, an open-air art space could use an elevated camera for occupancy across its grounds. A camera at a building entrance could count crossings. Staff can see both in the same dashboard and use the right measure for each report.</p>
           <h3>Choose the Metric Your Funder Needs</h3>
           <p><strong>Area occupancy:</strong> An elevated camera reports how many people are present over time. This shows how a space is used throughout the day.</p>
           <p><strong>Line/entry counting:</strong> A camera at a door, gate, or field edge counts crossings for visit totals. Entry crossings are not deduplicated unique visitors. Repeat crossings count again.</p>
@@ -83,6 +93,28 @@ import Footer from '../components/Footer.astro';
           <h3>Plan for Everyday Use and Events</h3>
           <p>Use peak times and event turnout to plan staffing, programming, and maintenance. Replace hand tallies and manual attendance compiling with counts in the web dashboard.</p>
           <p>Mount cameras under eaves or on existing posts and poles. Solar power works without mains power. Cameras can move from year to year as layouts and installations change.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-text"><strong>Mount</strong>Choose the view for your reporting needs. Mount on a tree, existing post or pole, or under eaves. Use solar or wired power.</div>
+          </div>
+          <div class="step-arrow">&rarr;</div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-text"><strong>Count on the Device</strong>AI processes images on the device. In standard operation, only anonymous counts are sent. Pilot/data-partner sites may retain images under a written privacy agreement solely to improve the model.</div>
+          </div>
+          <div class="step-arrow">&rarr;</div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-text"><strong>Use the Dashboard</strong>Built-in LTE sends counts to your web dashboard in real time where cellular coverage is available. Use them for grants, reports, and planning.</div>
+          </div>
         </div>
       </div>
     </section>
@@ -95,7 +127,7 @@ import Footer from '../components/Footer.astro';
           <div class="spotlight-features spotlight-features-left">
             <div class="spotlight-feature">
               <strong>On-device people counting</strong>
-              <span>AI counts people from the camera view on the device. Only anonymous counts leave the device.</span>
+              <span>AI counts people from the camera view on the device. See the shared privacy section for standard operation and the pilot/data-partner image exception.</span>
             </div>
             <div class="spotlight-feature">
               <strong>Built-in LTE</strong>
@@ -167,12 +199,50 @@ import Footer from '../components/Footer.astro';
 
     <section id="community-partners" class="section">
       <div class="container">
+        <h2 class="section-title">Become a Community Partner</h2>
+        <div class="prose-block">
+          <h3>Current Offer for Early Customers</h3>
+          <p>Community Partners sign up for one year of service. The first device is free, a $400 value. Additional devices are $200 each. Talk to us about the service cost for your site.</p>
+          <p>We work with active Community Partners, including one going live in January 2027. Their field experience helps guide TrakCount's development.</p>
+          <h3>Optional Free 3-Month Data-Partner Pilot</h3>
+          <p>Try before you buy, with limited availability. This option is for organizations that allow training data under a written privacy agreement. Pilot/data-partner sites may retain images solely to improve the model. Taking part is optional.</p>
+          <h3>Standard Pricing — Coming</h3>
+          <p>Future standard pricing is about $400 per device plus a monthly service fee covering cellular, the dashboard, and updates. Volume discounts are planned. This future pricing is separate from the current Community Partner offer.</p>
+          <!-- TODO: The owner must confirm the monthly rate and current Community Partner service cost before quoting amounts. -->
+          <p>The monthly service amount is not yet confirmed. Talk to us about your budget and site before making a commitment.</p>
+        </div>
         <div class="community-banner">
           <div class="community-banner-text">
-            <strong>Active Community Partners</strong>
-            <p>We work with active Community Partners, including one going live in January 2027. Their field experience helps guide TrakCount's development.</p>
+            <strong>Start with a Conversation</strong>
+            <p>Tell us what you need to report. We can discuss which counting mode and offer fit your organization.</p>
           </div>
-          <a href="/contact" class="community-banner-cta">Discuss Your Site &rarr;</a>
+          <a href="/contact" class="community-banner-cta">Become a Community Partner &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="prose-block">
+          <h3>What if there is no cell signal?</h3>
+          <p>The current LTE service requires cellular coverage. Bluetooth and phone-app download with longer on-device storage are coming, not available now. Talk to us about coverage before choosing a site.</p>
+          <h3>How does it get power in shade?</h3>
+          <p>We assess solar exposure and placement with you. Wired power is an option where available. We need to assess your site before recommending solar in shade.</p>
+          <h3>What about winter and snow?</h3>
+          <p>Bike trails typically use spring-to-fall installs. For winter use, we need to assess power, snow, and the camera view at your site. The enclosure is field tested, not certified.</p>
+          <h3>Who owns the data?</h3>
+          <p>Customers own their data. If you choose a data-partner pilot, a written privacy agreement covers training data retained solely to improve the model.</p>
+          <h3>Do we need land-manager or property-owner permission?</h3>
+          <p>You are responsible for site permission and local privacy rules. We help with the paperwork. Discuss the installation with your land manager or property owner before mounting a device.</p>
+          <h3>Is this a surveillance camera?</h3>
+          <p>TrakCount counts people. It does not use face recognition or track individuals. In standard operation, images stay on the device for only the few seconds needed to count. No video is streamed or stored. Only anonymous counts are sent. Pilot/data-partner sites may retain images under a written privacy agreement solely to improve the model.</p>
+          <h3>How is occupancy different from visitor totals?</h3>
+          <p>Occupancy measures how many people are present over time. Line/entry counting measures crossings for visit totals. Repeat crossings count again, so these are not deduplicated unique-visitor totals. Many sites use both measures. We help choose placement for your funder's required metric.</p>
+          <h3>Can we use it indoors?</h3>
+          <p>We can discuss indoor entry counting at building doors. We assess camera placement, power, and cellular coverage for the entrance you want to count.</p>
+          <h3>Can we use it internationally?</h3>
+          <p>We fit the right cellular modem for your country. Talk to us about your location so we can assess cellular coverage and site needs.</p>
         </div>
       </div>
     </section>
@@ -181,7 +251,7 @@ import Footer from '../components/Footer.astro';
       <div class="container">
         <h2>Let's Talk About Your Site</h2>
         <p>Tell us what you need to report, where you want to count, and what power and cellular coverage are available. We can discuss placement and the right counting mode.</p>
-        <a href="/contact" class="cta-button-large">Get in Touch</a>
+        <a href="/contact" class="cta-button-large">Talk to Us About Your Site</a>
       </div>
     </section>
   </main>
@@ -277,7 +347,8 @@ import Footer from '../components/Footer.astro';
   }
 
   /* Sections */
-  section[id] {
+  section[id],
+  .pending-notice {
     scroll-margin-top: 110px;
   }
 
@@ -316,6 +387,21 @@ import Footer from '../components/Footer.astro';
   .prose-block h3 {
     margin: 2rem 0 1rem;
     color: var(--color-primary);
+  }
+
+  .prose-block a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .pending-notice {
+    border-left: 3px solid var(--color-primary);
+    padding: 1rem;
+    text-align: left;
+  }
+
+  #community-partners .prose-block {
+    margin-bottom: 2rem;
   }
 
   .audience-paths {
@@ -495,7 +581,7 @@ import Footer from '../components/Footer.astro';
     font-family: 'Source Sans Pro', sans-serif;
     font-weight: 500;
     font-size: 1rem;
-    white-space: nowrap;
+    white-space: normal;
     transition: background-color 0.2s, transform 0.2s;
     flex-shrink: 0;
   }
