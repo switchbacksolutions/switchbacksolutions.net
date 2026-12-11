@@ -2,161 +2,258 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-
 ---
 
 <BaseLayout
-  title="Trak Count — Affordable Trail Counters — Switchback Solutions"
-  description="Trak Count is a battery-powered, privacy-first trail counter built on open hardware. Affordable trail usage data for grants, maintenance, and stewardship reporting."
+  title="TrakCount — Trail and Public Space Counts — by Switchback Solutions"
+  description="TrakCount by Switchback Solutions counts people for grants and reporting on trails and in public spaces. On-device AI, anonymous counts, LTE, and solar or wired power."
+  markdownUrl="/trail-counter.md"
 >
   <Header />
 
   <main class="page">
-
-    <!-- Hero -->
     <section class="hero-section">
       <div class="hero-text">
-        <p class="eyebrow">Trail Counter</p>
-        <h1 class="hero-title">Know Who's Using Your Trails — Without Breaking the Budget</h1>
-        <p class="hero-subtitle">
-          Trail usage data is how you win grants, justify maintenance, and make the case for new infrastructure. Trak Count makes it affordable.
-        </p>
-        <a href="/contact" class="cta-button">Become a Pilot Partner &rarr;</a>
+        <p class="eyebrow">by Switchback Solutions</p>
+        <h1 class="hero-title">TrakCount: Counts for the Places You Care For</h1>
+        <p class="hero-subtitle">TrakCount counts people on trails and in public spaces. For grant-funded organizations, volunteer teams, and program staff, those counts support funding reports and everyday decisions.</p>
+        <a href="/contact" class="cta-button">Talk to Us About Your Site &rarr;</a>
       </div>
       <div class="hero-image">
         <img
           src="/images/trails/trail-counter-natural.png"
-          alt="Trak Count trail counter deployed in a mossy forest setting"
+          alt="TrakCount deployed in a mossy forest setting"
           width="1200"
           height="800"
         />
       </div>
     </section>
 
-    <!-- Overview -->
-    <section class="section">
+    <section class="section" aria-label="Find your audience">
       <div class="container">
-        <div class="section-label">About Trak Count</div>
-        <h2 class="section-title">Affordable Data. Formats You Can Actually Use.</h2>
+        <h2 class="section-title">Where Do You Need Counts?</h2>
+        <nav class="audience-paths" aria-label="TrakCount audiences">
+          <a href="#trail-organizations" class="cta-button">Trail Organizations &rarr;</a>
+          <a href="#public-spaces" class="cta-button">Public Spaces &rarr;</a>
+        </nav>
+      </div>
+    </section>
+
+    <section id="privacy" class="section product-spotlight-section">
+      <div class="container">
+        <h2 class="product-heading">Privacy: What Happens to Images?</h2>
         <div class="prose-block">
-          <p class="lead">
-            Commercial trail counters cost $500–$1,500 per unit, and the data is usually locked in a proprietary dashboard you have to keep paying for.
-          </p>
-          <p>
-            Trak Count is built on affordable, open hardware — battery-powered, weather-resistant, and deployable by volunteers. It detects and logs trail user counts without capturing any personally identifiable information.
-          </p>
-          <p>
-            The data comes to you in formats you can actually use: spreadsheets, simple dashboards, grant-ready reports.
-          </p>
+          <h3>Is this a Flock camera?</h3>
+          <p>No. This is TrakCount by Switchback Solutions, a people counter. It does not use face recognition or track individuals.</p>
+          <p>In standard operation, images are processed on the device and held only for the few seconds needed to count. No video is streamed or stored. Only anonymous counts are sent.</p>
+          <p><strong>Pilot/data-partner exception:</strong> Pilot/data-partner sites may retain images under a written privacy agreement solely to improve the model. This is an exception to standard counts-only operation.</p>
+          <p>Families, trail users, and public-space visitors deserve a clear explanation of the installation. <a href="#privacy-policy-pending">TrakCount privacy policy — coming</a>.</p>
+          <div id="privacy-policy-pending" class="pending-notice" tabindex="-1" role="note" aria-label="Privacy policy pending">
+            <!-- TODO: The owner must approve a product privacy policy before a policy URL can be published. -->
+            <p><strong>Privacy policy coming.</strong> The product privacy policy is not published yet. The TrakCount team must provide it before this link can point to a policy.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Product Spotlight -->
-    <section class="section product-spotlight-section">
+    <section id="trail-organizations" class="section">
       <div class="container">
-        <div class="product-name-label">Trak Count</div>
-        <h2 class="product-heading">Built for the Field</h2>
+        <div class="section-label">Trail Organizations</div>
+        <h2 class="section-title">Evidence for Grants and Trail Stewardship</h2>
+        <div class="prose-block">
+          <p class="lead">Use trail counts to support grant applications and reporting, and to show land managers, municipalities, and tourism boards how trails are used. Compare use before and after a trail rebuild.</p>
+          <p>TrakCount is for trail coalitions, mountain biking and hiking advocacy groups, stewardship nonprofits, land trusts, and parks departments. Many depend on volunteers and grants, with monitoring budgets in the hundreds per year, not thousands. We start with the reporting needs and budget your organization has.</p>
+          <h3>Count Use Beyond Activity Apps</h3>
+          <p>Strava estimates can give an incomplete picture of trail use. Counts at the trail add evidence beyond people who record an activity. For example, place a counting line at a pump track drop-in or across a lappable flow trail. Each crossing counts again, so repeated laps are part of the total.</p>
+          <p>Volume alone cannot tell you who uses a trail. Hiker, cyclist, and equestrian classification is <strong>in pilot testing with partners</strong>. The model is still training, not finished.</p>
+          <h3>Retrieve Data Without a Trip to the Counter</h3>
+          <p>Retrieving data from a hidden counter with a laptop or dock can reveal its location. Manual downloads can also introduce errors and gaps. With cellular coverage, built-in LTE sends counts to a web dashboard in real time, so no field visits are needed to retrieve data. Maintenance visits can still be necessary.</p>
+          <p>When choosing a counter, consider what volume-only infrared sensors can answer, the trail-bed cuts needed for loops, the cost of classifiers, and visits for battery swaps. If a dashboard makes reporting difficult, counts alone do not solve the problem. TrakCount brings counts into a web dashboard for your team to use.</p>
+          <h3>Fit the Installation to the Trail</h3>
+          <p>Mount TrakCount on a tree around 10 feet high, angled down past the trailhead. No trail-bed work is needed. The low-profile enclosure looks like generic field equipment. Choose a position that keeps it discreet while maintaining a clear camera view.</p>
+          <p>Solar power supports seasonal installs without mains power. The solar battery lasts a season or more. Wired power is also available.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="public-spaces" class="section">
+      <div class="container">
+        <div class="section-label">Public Spaces</div>
+        <h2 class="section-title">Counts for Funders and Annual Reports</h2>
+        <div class="prose-block">
+          <p class="lead">Show funders how people use your public space, support grant applications, and add evidence to annual reports. People counting is ready today, using our most mature model.</p>
+          <p>TrakCount serves cities and towns, parks and recreation teams, downtown associations, outdoor art and museum grounds, event venues, and community nonprofits.</p>
+          <p>Unstaffed outdoor grounds can be open 24/7, with no single entrance. Plazas, greens, parks, sculpture fields, and festival grounds need a different counting approach from building doors, gates, or field edges. Outdoor spaces and entrances use the same system and web dashboard.</p>
+          <h3>An Open-Air Art Space, Inside and Out</h3>
+          <p>For example, an open-air art space could use an elevated camera for occupancy across its grounds. A camera at a building entrance could count crossings. Staff can see both in the same dashboard and use the right measure for each report.</p>
+          <h3>Choose the Metric Your Funder Needs</h3>
+          <p><strong>Area occupancy:</strong> An elevated camera reports how many people are present over time. This shows how a space is used throughout the day.</p>
+          <p><strong>Line/entry counting:</strong> A camera at a door, gate, or field edge counts crossings for visit totals. Entry crossings are not deduplicated unique visitors. Repeat crossings count again.</p>
+          <p>Many sites use both. Occupancy and unique-visitor totals are different measures. We help you choose placement for the metric your funder requires and explain what the counts can answer.</p>
+          <h3>Plan for Everyday Use and Events</h3>
+          <p>Use peak times and event turnout to plan staffing, programming, and maintenance. Replace hand tallies and manual attendance compiling with counts in the web dashboard.</p>
+          <p>Mount cameras under eaves or on existing posts and poles. Solar power works without mains power. Cameras can move from year to year as layouts and installations change.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-text"><strong>Mount</strong>Choose the view for your reporting needs. Mount on a tree, existing post or pole, or under eaves. Use solar or wired power.</div>
+          </div>
+          <div class="step-arrow">&rarr;</div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-text"><strong>Count on the Device</strong>AI processes images on the device. In standard operation, only anonymous counts are sent. Pilot/data-partner sites may retain images under a written privacy agreement solely to improve the model.</div>
+          </div>
+          <div class="step-arrow">&rarr;</div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-text"><strong>Use the Dashboard</strong>Built-in LTE sends counts to your web dashboard in real time where cellular coverage is available. Use them for grants, reports, and planning.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="available-now" class="section product-spotlight-section">
+      <div class="container">
+        <div class="product-name-label">TrakCount by Switchback Solutions</div>
+        <h2 class="product-heading">Available Now</h2>
         <div class="product-spotlight">
           <div class="spotlight-features spotlight-features-left">
             <div class="spotlight-feature">
-              <strong>Grant-ready data</strong>
-              <span>Usage counts, seasonal patterns, and trend reports built for funding applications</span>
+              <strong>On-device people counting</strong>
+              <span>AI counts people from the camera view on the device. See the shared privacy section for standard operation and the pilot/data-partner image exception.</span>
             </div>
             <div class="spotlight-feature">
-              <strong>Stewardship evidence</strong>
-              <span>Demonstrate trail demand to justify maintenance, signage, and infrastructure investment</span>
+              <strong>Built-in LTE</strong>
+              <span>Counts reach the web dashboard in real time. Cellular coverage is required.</span>
             </div>
             <div class="spotlight-feature">
-              <strong>Battery-powered</strong>
-              <span>No wiring or power source required — deployable by volunteers anywhere on the trail</span>
-            </div>
-            <div class="spotlight-feature">
-              <strong>IP67 waterproof</strong>
-              <span>Fully sealed enclosure withstands rain, mud, and submersion — built to stay in the field year-round</span>
+              <strong>Over-the-air updates</strong>
+              <span>Device software can receive updates remotely.</span>
             </div>
           </div>
           <div class="spotlight-image">
             <img
               src="/images/trails/trail-counter-product2.png"
-              alt="Trak Count trail counter — weatherproof unit"
+              alt="TrakCount weatherproof field enclosure"
               width="480"
               height="480"
             />
           </div>
           <div class="spotlight-features spotlight-features-right">
             <div class="spotlight-feature">
-              <strong>Privacy-first</strong>
-              <span>Anonymous counts only — no photos, no tracking, no personally identifiable information</span>
+              <strong>Solar or wired power</strong>
+              <span>The solar battery lasts a season or more. Use wired power where it suits the site.</span>
             </div>
             <div class="spotlight-feature">
-              <strong>Fraction of the cost</strong>
-              <span>Open hardware keeps unit cost well below commercial alternatives</span>
+              <strong>Weatherproof field enclosure</strong>
+              <span>Field tested, not certified.</span>
             </div>
             <div class="spotlight-feature">
-              <strong>Always connected</strong>
-              <span>Built-in cellular modem transmits counts in realtime — no manual retrieval, no site visits to pull data</span>
-            </div>
-            <div class="spotlight-feature">
-              <strong>Mounts anywhere</strong>
-              <span>Multiple mounting points and a range of mount options — attach to posts, trees, signs, or trail infrastructure of any size</span>
+              <strong>Compact installation</strong>
+              <span>The enclosure is about 4 × 4 × 2 inches.</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- How It Works + Pilot CTA -->
-    <section class="section">
+    <section id="counting-modes" class="section">
       <div class="container">
-        <div class="how-it-works">
-          <h3 class="how-heading">How It Works</h3>
-          <div class="steps">
-            <div class="step">
-              <div class="step-number">1</div>
-              <div class="step-text">
-                <strong>Deploy</strong>
-                A volunteer mounts the weatherproof unit at the trailhead. Battery-powered — no wiring, no power source needed.
-              </div>
-            </div>
-            <div class="step-arrow">&rarr;</div>
-            <div class="step">
-              <div class="step-number">2</div>
-              <div class="step-text">
-                <strong>Count</strong>
-                The sensor detects passing trail users and logs anonymous counts with timestamps. No photos, no tracking.
-              </div>
-            </div>
-            <div class="step-arrow">&rarr;</div>
-            <div class="step">
-              <div class="step-number">3</div>
-              <div class="step-text">
-                <strong>Report</strong>
-                Data syncs to a simple dashboard. Export usage summaries, seasonal trends, and peak-use charts whenever you need them.
-              </div>
-            </div>
+        <h2 class="section-title">Three Counting Modes</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-text"><strong>Trail counting</strong>Count use along a trail. Hiker, cyclist, and equestrian classification is in pilot testing with partners.</div>
           </div>
-        </div>
-
-        <div class="pilot-banner">
-          <div class="pilot-banner-text">
-            <strong>Now seeking pilot partners.</strong>
-            We're looking for 2–3 organizations to deploy units on real trails — in exchange for early access pricing and direct input on the product roadmap.
+          <div class="step-arrow">&rarr;</div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-text"><strong>Line/entry counting</strong>Count crossings at doors, gates, field edges, or pump track drop-ins. Repeat crossings count again.</div>
           </div>
-          <a href="/contact" class="pilot-banner-cta">Become a Pilot Partner &rarr;</a>
+          <div class="step-arrow">&rarr;</div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-text"><strong>Area occupancy</strong>Use an elevated camera to count how many people are present over time.</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- CTA -->
+    <section id="coming-next" class="section">
+      <div class="container">
+        <h2 class="section-title">Coming Next — Not Available Yet</h2>
+        <div class="prose-block">
+          <p><strong>For sites without cell coverage:</strong> Bluetooth and phone-app download, with longer on-device storage, are coming. The current LTE service requires cellular coverage.</p>
+          <p><strong>On-site calibration:</strong> A calibration routine is coming to help set up the counter at its location.</p>
+          <p><strong>Combined counts:</strong> Combining counts across multiple cameras at one site is coming. A shared dashboard is available now, but it does not yet combine those counts.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="community-partners" class="section">
+      <div class="container">
+        <h2 class="section-title">Become a Community Partner</h2>
+        <div class="prose-block">
+          <h3>Current Offer for Early Customers</h3>
+          <p>Community Partners sign up for one year of service. The first device is free, a $400 value. Additional devices are $200 each. Talk to us about the service cost for your site.</p>
+          <p>We work with active Community Partners, including one going live in January 2027. Their field experience helps guide TrakCount's development.</p>
+          <h3>Optional Free 3-Month Data-Partner Pilot</h3>
+          <p>Try before you buy, with limited availability. This option is for organizations that allow training data under a written privacy agreement. Pilot/data-partner sites may retain images solely to improve the model. Taking part is optional.</p>
+          <h3>Standard Pricing — Coming</h3>
+          <p>Future standard pricing is about $400 per device plus a monthly service fee covering cellular, the dashboard, and updates. Volume discounts are planned. This future pricing is separate from the current Community Partner offer.</p>
+          <!-- TODO: The owner must confirm the monthly rate and current Community Partner service cost before quoting amounts. -->
+          <p>The monthly service amount is not yet confirmed. Talk to us about your budget and site before making a commitment.</p>
+        </div>
+        <div class="community-banner">
+          <div class="community-banner-text">
+            <strong>Start with a Conversation</strong>
+            <p>Tell us what you need to report. We can discuss which counting mode and offer fit your organization.</p>
+          </div>
+          <a href="/contact" class="community-banner-cta">Become a Community Partner &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="prose-block">
+          <h3>What if there is no cell signal?</h3>
+          <p>The current LTE service requires cellular coverage. Bluetooth and phone-app download with longer on-device storage are coming, not available now. Talk to us about coverage before choosing a site.</p>
+          <h3>How does it get power in shade?</h3>
+          <p>We assess solar exposure and placement with you. Wired power is an option where available. We need to assess your site before recommending solar in shade.</p>
+          <h3>What about winter and snow?</h3>
+          <p>Bike trails typically use spring-to-fall installs. For winter use, we need to assess power, snow, and the camera view at your site. The enclosure is field tested, not certified.</p>
+          <h3>Who owns the data?</h3>
+          <p>Customers own their data. If you choose a data-partner pilot, a written privacy agreement covers training data retained solely to improve the model.</p>
+          <h3>Do we need land-manager or property-owner permission?</h3>
+          <p>You are responsible for site permission and local privacy rules. We help with the paperwork. Discuss the installation with your land manager or property owner before mounting a device.</p>
+          <h3>Is this a surveillance camera?</h3>
+          <p>TrakCount counts people. It does not use face recognition or track individuals. In standard operation, images stay on the device for only the few seconds needed to count. No video is streamed or stored. Only anonymous counts are sent. Pilot/data-partner sites may retain images under a written privacy agreement solely to improve the model.</p>
+          <h3>How is occupancy different from visitor totals?</h3>
+          <p>Occupancy measures how many people are present over time. Line/entry counting measures crossings for visit totals. Repeat crossings count again, so these are not deduplicated unique-visitor totals. Many sites use both measures. We help choose placement for your funder's required metric.</p>
+          <h3>Can we use it indoors?</h3>
+          <p>We can discuss indoor entry counting at building doors. We assess camera placement, power, and cellular coverage for the entrance you want to count.</p>
+          <h3>Can we use it internationally?</h3>
+          <p>We fit the right cellular modem for your country. Talk to us about your location so we can assess cellular coverage and site needs.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="cta-section">
       <div class="container">
-        <h2>Let's Talk About Your Trails</h2>
-        <p>Whether you're ready to deploy or just want to understand what trail usage data could do for your organization — we're happy to have a no-pressure conversation.</p>
-        <a href="/contact" class="cta-button-large">Get in Touch</a>
+        <h2>Let's Talk About Your Site</h2>
+        <p>Tell us what you need to report, where you want to count, and what power and cellular coverage are available. We can discuss placement and the right counting mode.</p>
+        <a href="/contact" class="cta-button-large">Talk to Us About Your Site</a>
       </div>
     </section>
-
   </main>
 
   <Footer />
@@ -250,6 +347,11 @@ import Footer from '../components/Footer.astro';
   }
 
   /* Sections */
+  section[id],
+  .pending-notice {
+    scroll-margin-top: 110px;
+  }
+
   .section {
     padding: 5rem 0;
   }
@@ -282,6 +384,32 @@ import Footer from '../components/Footer.astro';
     color: var(--color-dark);
   }
 
+  .prose-block h3 {
+    margin: 2rem 0 1rem;
+    color: var(--color-primary);
+  }
+
+  .prose-block a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .pending-notice {
+    border-left: 3px solid var(--color-primary);
+    padding: 1rem;
+    text-align: left;
+  }
+
+  #community-partners .prose-block {
+    margin-bottom: 2rem;
+  }
+
+  .audience-paths {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
   .prose-block p {
     margin-bottom: 1.5rem;
   }
@@ -301,6 +429,10 @@ import Footer from '../components/Footer.astro';
   .product-spotlight-section {
     background-color: #E5E5E5;
     text-align: center;
+  }
+
+  .product-spotlight-section .prose-block {
+    margin: 0 auto;
   }
 
   .product-name-label {
@@ -371,21 +503,6 @@ import Footer from '../components/Footer.astro';
     opacity: 0.8;
   }
 
-  /* How It Works */
-  .how-it-works {
-    margin-bottom: 3.5rem;
-  }
-
-  .how-heading {
-    font-family: 'Raleway', sans-serif;
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--color-dark);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-bottom: 2rem;
-  }
-
   .steps {
     display: flex;
     align-items: flex-start;
@@ -437,8 +554,7 @@ import Footer from '../components/Footer.astro';
     align-self: center;
   }
 
-  /* Pilot banner */
-  .pilot-banner {
+  .community-banner {
     background-color: var(--color-primary);
     color: white;
     border-radius: 8px;
@@ -450,13 +566,13 @@ import Footer from '../components/Footer.astro';
     flex-wrap: wrap;
   }
 
-  .pilot-banner-text {
+  .community-banner-text {
     font-size: 1.05rem;
     line-height: 1.65;
     max-width: 620px;
   }
 
-  .pilot-banner-cta {
+  .community-banner-cta {
     display: inline-block;
     background-color: var(--color-accent);
     color: white;
@@ -465,12 +581,12 @@ import Footer from '../components/Footer.astro';
     font-family: 'Source Sans Pro', sans-serif;
     font-weight: 500;
     font-size: 1rem;
-    white-space: nowrap;
+    white-space: normal;
     transition: background-color 0.2s, transform 0.2s;
     flex-shrink: 0;
   }
 
-  .pilot-banner-cta:hover {
+  .community-banner-cta:hover {
     background-color: #d4944a;
     transform: translateY(-2px);
   }
@@ -578,12 +694,12 @@ import Footer from '../components/Footer.astro';
       gap: 1.5rem;
     }
 
-    .pilot-banner {
+    .community-banner {
       flex-direction: column;
       padding: 1.5rem;
     }
 
-    .pilot-banner-cta {
+    .community-banner-cta {
       width: 100%;
       text-align: center;
     }

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import worker from '../worker.js';
 
 test.describe('Contact form', () => {
   test.beforeEach(async ({ page }) => {
@@ -18,6 +19,8 @@ test.describe('Contact form', () => {
     await expect(page.getByLabel('Name')).toBeVisible();
     await expect(page.getByLabel('Email')).toBeVisible();
     await expect(page.getByLabel('Message')).toBeVisible();
+    await expect(page.getByLabel('TrakCount site (optional)')).toBeVisible();
+    await expect(page.getByLabel('TrakCount site (optional)')).not.toHaveAttribute('required');
   });
 
   test('honeypot bot-field is hidden', async ({ page }) => {
@@ -56,6 +59,35 @@ test.describe('Contact form', () => {
     await expect(page.locator('#form-success')).toBeVisible();
     await expect(page.locator('#contact-form')).toBeHidden();
   });
+
+
+  for (const [value, label] of [['trail', 'Trail organization'], ['public-spaces', 'Public space']]) {
+    test(`delivers the optional ${label} choice to the contact handler`, async ({ page }) => {
+      const sent: { text: string; subject: string }[] = [];
+      await page.route('/contact', async (route) => {
+        if (route.request().method() !== 'POST') return route.continue();
+        const request = new Request('https://www.switchbacksolutions.net/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: route.request().postData(),
+        });
+        const response = await worker.fetch(request, {
+          EMAIL: { send: async (message: { text: string; subject: string }) => { sent.push(message); } },
+        });
+        await route.fulfill({ status: response.status, body: await response.text() });
+      });
+      await page.getByLabel('Name', { exact: true }).fill('Site coordinator');
+      await page.getByLabel('Email', { exact: true }).fill('coordinator@example.com');
+      await page.getByLabel('TrakCount site (optional)').selectOption(value);
+      await page.getByLabel('Message', { exact: true }).fill('We need counts for our grant report.');
+      await page.getByRole('button', { name: 'Send Message' }).click();
+      await expect(page.locator('#form-success')).toBeVisible();
+      expect(sent).toHaveLength(1);
+      expect(sent[0].text).toContain(`TrakCount site: ${label}\n`);
+      expect(sent[0].text).toContain('We need counts for our grant report.');
+      expect(sent[0].subject).toBe('Contact form: Site coordinator');
+    });
+  }
 
   test('shows error message when submission fails', async ({ page }) => {
     await page.route('/contact', async (route) => {

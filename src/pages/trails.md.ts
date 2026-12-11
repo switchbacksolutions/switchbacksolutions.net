@@ -3,7 +3,7 @@ import type { APIRoute } from 'astro';
 export const GET: APIRoute = () => {
   const content = `---
 title: "Trails — Technology for Trail Organizations"
-description: "Technology built for trail organizations — affordable trail usage counters and websites designed for discovery and donor conversion."
+description: "Technology built for trail organizations — TrakCount usage counters and websites designed for discovery and donor conversion."
 url: "https://www.switchbacksolutions.net/trails"
 ---
 
@@ -13,11 +13,11 @@ Two products, one focus: helping land conservancies, mountain bike groups, and t
 
 ## Products
 
-### [Trak Count — Trail Counter](https://www.switchbacksolutions.net/trail-counter)
+### [TrakCount — Trail Counter](https://www.switchbacksolutions.net/trail-counter)
 
-Affordable, battery-powered trail counters built on open hardware. Privacy-first usage data for grants, maintenance reporting, and stewardship evidence — at a fraction of the cost of commercial units.
+TrakCount by Switchback Solutions provides counts for grants and reporting on trails and in public spaces. On-device AI processes the camera view. In standard operation, only anonymous counts leave the device. Pilot/data-partner sites may retain images under a written privacy agreement solely to improve the model. People counting is ready today. Hiker, cyclist, and equestrian classification is in pilot testing with partners. The model is still training.
 
-Features: Battery-powered · IP67 waterproof · Cellular connected · Grant-ready reports
+Features: Solar or wired power · Weatherproof field enclosure · LTE with cellular coverage · Web dashboard
 
 ### [Trail Websites](https://www.switchbacksolutions.net/trail-websites)
 

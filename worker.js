@@ -16,9 +16,11 @@ async function handleContact(request, env) {
   const name = field(form, "name", 200).replace(/[\r\n]+/g, " ");
   const email = field(form, "email", 320);
   const message = field(form, "message", 10000);
-  if (!name || !message || !EMAIL_RE.test(email)) {
+  const track = form.get("track") ?? "";
+  if (!name || !message || !EMAIL_RE.test(email) || !["", "trail", "public-spaces"].includes(track)) {
     return new Response("Missing or invalid fields", { status: 400 });
   }
+  const trackLine = track ? `TrakCount site: ${track === "trail" ? "Trail organization" : "Public space"}\n` : "";
 
   try {
     await env.EMAIL.send({
@@ -26,7 +28,7 @@ async function handleContact(request, env) {
       from: FROM,
       replyTo: { email, name },
       subject: `Contact form: ${name}`,
-      text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+      text: `Name: ${name}\nEmail: ${email}\n${trackLine}\n${message}`,
     });
   } catch (e) {
     console.error("contact send failed", e?.code, e?.message);
