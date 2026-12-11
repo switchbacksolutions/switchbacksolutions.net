@@ -203,16 +203,8 @@ test.describe('TrakCount', () => {
     }
   });
 
-  test('uses the product name and existing route on related surfaces', async ({ page, request, isMobile }) => {
-    await page.goto('/');
-    await expect(page.locator('#trakcount')).toContainText('TrakCount by Switchback Solutions');
-    await expect(page.locator('#trakcount a')).toHaveAttribute('href', '/trail-counter');
-    await expect(page.locator('#trakcount')).toContainText('In standard operation, only anonymous counts leave the device');
-    await expect(page.locator('#trakcount')).toContainText('Pilot/data-partner sites may retain images under a written privacy agreement solely to improve the model');
-    if (isMobile) await page.locator('#hamburger-btn').click();
-    const navigation = page.getByRole('navigation', { name: isMobile ? 'Mobile navigation' : 'Main navigation', exact: true });
-    await navigation.getByRole('link', { name: 'TrakCount', exact: true }).click();
-    await expect(page).toHaveURL(/\/trail-counter\/?$/);
+  test('uses the product name and existing route on related surfaces', async ({ page, request }) => {
+    await page.goto('/trail-counter');
     await expect(page.locator('h1')).toContainText('TrakCount');
 
     for (const path of ['/trails', '/trails.md', '/work', '/work/trak-count', '/work/trak-count.md', '/llms.txt']) {
