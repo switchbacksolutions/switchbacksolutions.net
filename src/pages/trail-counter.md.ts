@@ -13,7 +13,7 @@ by Switchback Solutions
 
 TrakCount counts people on trails and in public spaces. For grant-funded organizations, volunteer teams, and program staff, those counts support funding reports and everyday decisions.
 
-[Talk to Us About Your Site](https://www.switchbacksolutions.net/contact)
+[Talk to Us About Your Site](https://www.switchbacksolutions.net/contact?about=trakcount)
 
 ## Where Do You Need Counts?
 
@@ -173,7 +173,7 @@ The monthly service amount is not yet confirmed. Talk to us about your budget an
 **Start with a Conversation**
 Tell us what you need to report. We can discuss which counting mode and offer fit your organization.
 
-[Become a Community Partner](https://www.switchbacksolutions.net/contact)
+[Become a Community Partner](https://www.switchbacksolutions.net/contact?about=trakcount)
 
 <a id="faq"></a>
 
@@ -219,7 +219,7 @@ We fit the right cellular modem for your country. Talk to us about your location
 
 Tell us what you need to report, where you want to count, and what power and cellular coverage are available. We can discuss placement and the right counting mode.
 
-[Talk to Us About Your Site](https://www.switchbacksolutions.net/contact)
+[Talk to Us About Your Site](https://www.switchbacksolutions.net/contact?about=trakcount)
 `;
 
   return new Response(content, {

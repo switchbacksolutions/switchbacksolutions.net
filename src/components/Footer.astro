@@ -1,4 +1,6 @@
 ---
+import { contactHref } from '../data/contact';
+
 const currentYear = new Date().getFullYear();
 ---
 
@@ -20,7 +22,7 @@ const currentYear = new Date().getFullYear();
       <a href="/blog" class="footer-nav-link">Blog</a>
       <a href="/about" class="footer-nav-link">About</a>
       <a href="/trails" class="footer-nav-link">Trails</a>
-      <a href="/contact" class="footer-nav-link">Contact</a>
+      <a href={contactHref(Astro.url.pathname)} class="footer-nav-link">Contact</a>
     </nav>
 
     <div class="footer-bottom">
