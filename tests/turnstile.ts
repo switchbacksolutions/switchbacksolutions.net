@@ -17,25 +17,27 @@ export function stubSiteverify(respond: (init: RequestInit) => Response | Promis
 
 export const restoreFetch = () => { globalThis.fetch = realFetch; };
 
-export const stubWidget = (page: Page, mode: 'ready' | 'pending' | 'error' | 'render throws' | 'reset throws' = 'ready') =>
+export const stubWidget = (page: Page, mode: 'ready' | 'pending' | 'error' | 'unsupported' | 'render throws' | 'reset throws' = 'ready') =>
   page.route('https://challenges.cloudflare.com/**', (route) =>
     route.fulfill({
       contentType: 'text/javascript',
       body: `{
         const mode = '${mode}';
-        let input, count = 1;
+        let input, onToken, count = 1;
         window.turnstileResets = 0;
-        window.issueToken = () => { input.value = 'token-' + count; };
+        window.issueToken = () => { input.value = 'token-' + count; onToken?.(input.value); };
         window.turnstile = {
           render(container, options) {
             if (mode === 'render throws') throw new Error('render');
             input = document.createElement('input');
             input.type = 'hidden';
             input.name = 'cf-turnstile-response';
-            if (mode !== 'pending' && mode !== 'error') input.value = 'token-1';
+            if (mode === 'ready' || mode === 'reset throws') input.value = 'token-1';
+            onToken = options.callback;
             container.dataset.sitekey = options.sitekey;
             container.append(input);
             if (mode === 'error') options['error-callback']();
+            if (mode === 'unsupported') options['unsupported-callback']?.();
             return 'widget';
           },
           reset() {

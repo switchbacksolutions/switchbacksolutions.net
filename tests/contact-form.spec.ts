@@ -250,12 +250,27 @@ test.describe('Contact form with a troubled widget', () => {
     expect(posts).toHaveLength(0);
     expect(await page.evaluate(() => (window as any).turnstileResets)).toBe(0);
     await page.evaluate(() => (window as any).issueToken());
+    await expect(page.getByRole('alert')).toHaveText('Ready. Press Send Message again.');
     await send(page);
     await expect(page.locator('#form-success')).toBeVisible();
     expect(posts).toHaveLength(1);
   });
 
-  for (const mode of ['error', 'render throws', 'reset throws'] as const) {
+  test('shows nothing new when the token arrives without a waiting message', async ({ page }) => {
+    await stubWidget(page, 'pending');
+    await capturePosts(page, () => 403);
+    await page.goto('/contact');
+    await expect(page.locator('.turnstile')).toHaveAttribute('data-sitekey', /./);
+    await page.evaluate(() => (window as any).issueToken());
+    await expect(page.locator('#form-error')).toBeHidden();
+    await fillForm(page);
+    await send(page);
+    await expect(page.locator('#form-error')).toContainText(/could not confirm/i);
+    await page.evaluate(() => (window as any).issueToken());
+    await expect(page.locator('#form-error')).toContainText(/could not confirm/i);
+  });
+
+  for (const mode of ['error', 'unsupported', 'render throws', 'reset throws'] as const) {
     test(`never strands the visitor when the widget mode is: ${mode}`, async ({ page }) => {
       await stubWidget(page, mode);
       const posts = await capturePosts(page, () => 403);

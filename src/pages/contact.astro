@@ -234,6 +234,8 @@ import Footer from '../components/Footer.astro';
   const TURNSTILE_SITE_KEY = '0x4AAAAAAGtR5eUu3EOVTOYf';
   const TURNSTILE_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
+  const CHECKING = 'Still checking, please wait a moment.';
+
   const newSubmissionId = () => crypto.randomUUID?.() ?? '';
 
   function entryPage() {
@@ -261,7 +263,7 @@ import Footer from '../components/Footer.astro';
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (widgetId && !widgetFailed && !new FormData(form).get('cf-turnstile-response')) {
-        errorEl.textContent = 'Still checking, please wait a moment.';
+        errorEl.textContent = CHECKING;
         errorEl.hidden = false;
         return;
       }
@@ -301,8 +303,12 @@ import Footer from '../components/Footer.astro';
         sitekey: TURNSTILE_SITE_KEY,
         size: 'flexible',
         theme: 'light',
-        callback: () => { widgetFailed = false; },
+        callback: () => {
+          widgetFailed = false;
+          if (!errorEl.hidden && errorEl.textContent === CHECKING) errorEl.textContent = 'Ready. Press Send Message again.';
+        },
         'error-callback': () => { widgetFailed = true; },
+        'unsupported-callback': () => { widgetFailed = true; },
       });
     };
     document.addEventListener('astro:before-swap', () => { if (widgetId) window.turnstile?.remove(widgetId); }, { once: true });
