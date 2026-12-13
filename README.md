@@ -42,11 +42,13 @@ npm run preview
 
 ### Deploy
 
+A merge to `main` deploys after the tests pass. The job needs the GitHub Actions secret `CLOUDFLARE_API_TOKEN`. To deploy by hand:
+
 ```bash
 npm run deploy
 ```
 
-This builds the site and publishes `dist/` to the `switchbacksolutions-net` Cloudflare Worker. The Worker serves https://www.switchbacksolutions.net and redirects the apex domain and HTTP requests there.
+Both build the site and publish `dist/` to the `switchbacksolutions-net` Cloudflare Worker. The Worker serves https://www.switchbacksolutions.net and redirects the apex domain and HTTP requests there.
 
 The contact form needs the Worker secret `TURNSTILE_SECRET_KEY`, and the matching public site key in `src/pages/contact.astro`. The Turnstile widget must allow the hostname `www.switchbacksolutions.net`. Cloudflare's test secret always gives a 403 here, because it reports a different hostname.
 
