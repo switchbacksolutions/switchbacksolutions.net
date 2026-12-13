@@ -67,4 +67,4 @@ An optional free 3-month data-partner pilot has limited availability. Try before
 
 Standard pricing is coming: about $400 per device plus a monthly service fee covering cellular, the dashboard, and updates, with volume discounts planned. The monthly service amount is not yet confirmed. This future pricing is separate from the current Community Partner offer.
 
-We work with active Community Partners, including one going live in January 2027. Learn more about [TrakCount](/trail-counter) or [become a Community Partner](/contact).
+We work with active Community Partners, including one going live in January 2027. Learn more about [TrakCount](/trail-counter) or [become a Community Partner](/contact?about=trakcount).

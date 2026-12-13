@@ -29,8 +29,8 @@ test.describe('TrakCount', () => {
     }
     expect(await page.locator('main').innerText()).not.toMatch(retiredClaims);
     expect(markdown).not.toMatch(retiredClaims);
-    await expect(page.locator('main a[href="/contact"]')).toHaveCount(3);
-    expect(markdown).toContain('[Become a Community Partner](https://www.switchbacksolutions.net/contact)');
+    await expect(page.locator('main a[href="/contact?about=trakcount"]')).toHaveCount(3);
+    expect(markdown).toContain('[Become a Community Partner](https://www.switchbacksolutions.net/contact?about=trakcount)');
   });
 
   test('puts both working audience paths immediately after the shared hero', async ({ page, request }) => {
@@ -157,7 +157,7 @@ test.describe('TrakCount', () => {
       expect(future).toContain('monthly service amount is not yet confirmed');
       expect(text).not.toMatch(/\$\d+\s*(?:\/\s*(?:mo|month)|per month|monthly)/i);
     }
-    await expect(page.getByRole('link', { name: /Become a Community Partner/ })).toHaveAttribute('href', '/contact');
+    await expect(page.getByRole('link', { name: /Become a Community Partner/ })).toHaveAttribute('href', '/contact?about=trakcount');
   });
 
   test('answers all nine FAQs without inventing operating guarantees', async ({ page, request }) => {
@@ -228,5 +228,19 @@ test.describe('TrakCount', () => {
         expect(body, path).toContain('Pilot/data-partner sites may retain images under a written privacy agreement solely to improve the model');
       }
     }
+  });
+
+  test('marks every contact link on TrakCount pages and no others', async ({ page, request }) => {
+    for (const [path, expected] of [['/trail-counter', '/contact?about=trakcount'], ['/work/trak-count', '/contact?about=trakcount'], ['/trail-websites', '/contact'], ['/about', '/contact']]) {
+      await page.goto(path);
+      const links = await page.locator('a[href*="/contact"]').evaluateAll((all) => all.map((link) => link.getAttribute('href')));
+      expect(links.length, path).toBeGreaterThan(2);
+      expect(new Set(links), path).toEqual(new Set([expected]));
+    }
+    for (const path of ['/trail-counter.md', '/work/trak-count.md']) {
+      const links = (await (await request.get(path)).text()).match(/\/contact[^)\s]*/g);
+      expect(new Set(links), path).toEqual(new Set(['/contact?about=trakcount']));
+    }
+    expect(await (await request.get('/llms.txt')).text()).toContain('[Become a Community Partner](https://switchbacksolutions.net/contact?about=trakcount)');
   });
 });
