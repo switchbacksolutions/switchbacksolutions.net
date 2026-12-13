@@ -11,6 +11,7 @@
       "allowed_sender_addresses": ["contact-form@switchbacksolutions.net"]
     }
   ],
+  "services": [{ "binding": "CRM", "service": "switchback-crm", "entrypoint": "WebsiteLeads" }],
   "routes": [
     { "pattern": "www.switchbacksolutions.net", "custom_domain": true },
     { "pattern": "switchbacksolutions.net", "custom_domain": true }

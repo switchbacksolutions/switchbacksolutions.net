@@ -144,6 +144,12 @@ const { title = "Switchback Solutions", description = "Simple, durable technolog
   </head>
   <body>
     <slot />
+    <script>
+      // document.referrer does not change on client-side navigation.
+      document.addEventListener('astro:before-preparation', (event) => {
+        window.previousPath = event.from.pathname;
+      });
+    </script>
   </body>
 </html>
 
