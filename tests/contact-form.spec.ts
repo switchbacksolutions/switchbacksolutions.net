@@ -145,7 +145,7 @@ test.describe('Contact form lead details', () => {
   test('sends the about value, a submission id, and the Turnstile token', async ({ page }) => {
     const posts = await capturePosts(page);
     await page.goto('/contact?about=trakcount');
-    await expect(page.locator('.turnstile')).toHaveAttribute('data-sitekey', /^\dx/);
+    await expect(page.locator('.turnstile')).toHaveAttribute('data-sitekey', /^0x[\w-]+$/);
     await fillForm(page);
     await send(page);
     await expect(page.locator('#form-success')).toBeVisible();
@@ -233,6 +233,55 @@ test.describe('Contact form lead details', () => {
     await send(page);
     await expect(page.locator('#form-error')).toContainText('hello@switchbacksolutions.net');
     expect(posts).toHaveLength(1);
+  });
+});
+
+test.describe('Contact form with a troubled widget', () => {
+  test('asks the visitor to wait while the check is running, then sends', async ({ page }) => {
+    await stubWidget(page, 'pending');
+    const posts = await capturePosts(page);
+    await page.goto('/contact');
+    await expect(page.locator('.turnstile')).toHaveAttribute('data-sitekey', /./);
+    await fillForm(page);
+    await send(page);
+    await expect(page.locator('#form-error')).toHaveText('Still checking, please wait a moment.');
+    await expect(page.getByRole('button', { name: 'Send Message' })).toBeEnabled();
+    await expect(page.getByLabel('Message')).toHaveValue('We want to count trail use.');
+    expect(posts).toHaveLength(0);
+    expect(await page.evaluate(() => (window as any).turnstileResets)).toBe(0);
+    await page.evaluate(() => (window as any).issueToken());
+    await send(page);
+    await expect(page.locator('#form-success')).toBeVisible();
+    expect(posts).toHaveLength(1);
+  });
+
+  for (const mode of ['error', 'render throws', 'reset throws'] as const) {
+    test(`never strands the visitor when the widget mode is: ${mode}`, async ({ page }) => {
+      await stubWidget(page, mode);
+      const posts = await capturePosts(page, () => 403);
+      await page.goto('/contact');
+      await page.waitForFunction(() => (window as any).turnstile);
+      await fillForm(page);
+      await send(page);
+      await expect(page.locator('#form-error')).toContainText('hello@switchbacksolutions.net');
+      await expect(page.getByRole('button', { name: 'Send Message' })).toBeEnabled();
+      expect(posts).toHaveLength(1);
+    });
+  }
+
+  test('keeps the form working when the widget throws on a return visit', async ({ page }) => {
+    await stubWidget(page, 'render throws');
+    const posts = await capturePosts(page);
+    await page.goto('/contact');
+    await page.waitForFunction(() => (window as any).turnstile);
+    await page.locator('footer').getByRole('link', { name: 'About' }).click();
+    await expect(page).toHaveURL(/\/about$/);
+    await page.locator('footer').getByRole('link', { name: 'Contact' }).click();
+    await expect(page).toHaveURL(/\/contact$/);
+    await fillForm(page);
+    await send(page);
+    await expect(page.locator('#form-success')).toBeVisible();
+    expect(posts[0].submissionId).toMatch(UUID);
   });
 });
 

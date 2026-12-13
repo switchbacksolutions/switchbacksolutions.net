@@ -12,6 +12,8 @@
     }
   ],
   "services": [{ "binding": "CRM", "service": "switchback-crm", "entrypoint": "WebsiteLeads" }],
+  "secrets": { "required": ["TURNSTILE_SECRET_KEY"] },
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
   "routes": [
     { "pattern": "www.switchbacksolutions.net", "custom_domain": true },
     { "pattern": "switchbacksolutions.net", "custom_domain": true }

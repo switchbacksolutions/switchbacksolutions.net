@@ -17,23 +17,32 @@ export function stubSiteverify(respond: (init: RequestInit) => Response | Promis
 
 export const restoreFetch = () => { globalThis.fetch = realFetch; };
 
-export const stubWidget = (page: Page) =>
+export const stubWidget = (page: Page, mode: 'ready' | 'pending' | 'error' | 'render throws' | 'reset throws' = 'ready') =>
   page.route('https://challenges.cloudflare.com/**', (route) =>
     route.fulfill({
       contentType: 'text/javascript',
       body: `{
+        const mode = '${mode}';
         let input, count = 1;
+        window.turnstileResets = 0;
+        window.issueToken = () => { input.value = 'token-' + count; };
         window.turnstile = {
           render(container, options) {
+            if (mode === 'render throws') throw new Error('render');
             input = document.createElement('input');
             input.type = 'hidden';
             input.name = 'cf-turnstile-response';
-            input.value = 'token-1';
+            if (mode !== 'pending' && mode !== 'error') input.value = 'token-1';
             container.dataset.sitekey = options.sitekey;
             container.append(input);
+            if (mode === 'error') options['error-callback']();
             return 'widget';
           },
-          reset() { input.value = 'token-' + ++count; },
+          reset() {
+            window.turnstileResets++;
+            if (mode === 'reset throws') throw new Error('reset');
+            input.value = 'token-' + ++count;
+          },
           remove() {},
         };
       }`,

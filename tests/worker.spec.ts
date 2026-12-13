@@ -264,6 +264,34 @@ test.describe('contact worker', () => {
     });
   }
 
+  const misconfigured: [string, string | undefined, number][] = [
+    ['is absent', undefined, 0],
+    ['is refused as missing', 'missing-input-secret', 1],
+    ['is refused as invalid', 'invalid-input-secret', 1],
+  ];
+  for (const [name, code, expectedChecks] of misconfigured) {
+    for (const emailWorks of [true, false]) {
+      test(`does not turn visitors away when the Turnstile secret ${name} and the email ${emailWorks ? 'works' : 'fails'}`, async () => {
+        const calls = stubSiteverify(() => Response.json({ success: false, 'error-codes': [code] }, { status: 400 }));
+        const env: any = makeEnv(async () => { if (!emailWorks) throw Object.assign(new Error('x'), { code: 'E_X' }); });
+        if (!code) delete env.TURNSTILE_SECRET_KEY;
+        const { response, pending } = await submit(env);
+        expect(response.status).toBe(emailWorks ? 200 : 502);
+        expect(calls).toHaveLength(expectedChecks);
+        expect(env.sent).toHaveLength(1);
+        expect(pending).toHaveLength(0);
+        expect(env.leads).toHaveLength(0);
+        expect(logs.lines).toEqual(['turnstile misconfigured', ...(emailWorks ? [] : ['contact send failed E_X'])]);
+      });
+    }
+  }
+
+  test('declares the required secret and keeps logs without request details', () => {
+    const config = JSON.parse(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'));
+    expect(config.secrets).toEqual({ required: ['TURNSTILE_SECRET_KEY'] });
+    expect(config.observability).toEqual({ enabled: true, logs: { enabled: true, invocation_logs: false } });
+  });
+
   test('verifies, then emails, then records, without waiting for the CRM', async () => {
     const order: string[] = [];
     stubSiteverify(() => { order.push('verify'); return Response.json(passed); });

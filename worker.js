@@ -4,12 +4,17 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const PATH_RE = /^\/[^\s\p{Cc}]{0,199}$/u;
 const SITEVERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+const SECRET_ERRORS = ["missing-input-secret", "invalid-input-secret"];
 const FORM_HOSTNAME = "www.switchbacksolutions.net";
 
 const field = (form, key, max) => String(form.get(key) ?? "").trim().slice(0, max);
 
 async function checkTurnstile(request, env, token) {
   if (!token) return "failed";
+  if (!env.TURNSTILE_SECRET_KEY) {
+    console.error("turnstile misconfigured");
+    return "unavailable";
+  }
   const body = new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY, response: token });
   const ip = request.headers.get("CF-Connecting-IP");
   if (ip) body.set("remoteip", ip);
@@ -19,6 +24,10 @@ async function checkTurnstile(request, env, token) {
     const result = await res.json();
     const codes = result["error-codes"] ?? [];
     if (res.status >= 500 || codes.includes("internal-error")) throw new Error("siteverify error");
+    if (codes.some((code) => SECRET_ERRORS.includes(code))) {
+      console.error("turnstile misconfigured");
+      return "unavailable";
+    }
     if (result.success === true && result.hostname === FORM_HOSTNAME) return "passed";
     console.warn("turnstile rejected", codes.join(",") || "hostname");
     return "failed";

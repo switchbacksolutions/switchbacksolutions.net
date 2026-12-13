@@ -231,8 +231,7 @@ import Footer from '../components/Footer.astro';
 </style>
 
 <script>
-  // Cloudflare's always-pass test key. Replace it with the production site key before deploy.
-  const TURNSTILE_SITE_KEY = '1x00000000000000000000AA';
+  const TURNSTILE_SITE_KEY = '0x4AAAAAAGtR5eUu3EOVTOYf';
   const TURNSTILE_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
   const newSubmissionId = () => crypto.randomUUID?.() ?? '';
@@ -253,27 +252,20 @@ import Footer from '../components/Footer.astro';
     const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     const hidden = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
     let widgetId: string | undefined;
+    let widgetFailed = false;
 
     hidden('about').value = new URLSearchParams(location.search).get('about') ?? '';
     hidden('entryPage').value = entryPage();
     hidden('submissionId').value = newSubmissionId();
 
-    const renderWidget = () => {
-      if (!form.isConnected) return;
-      widgetId = window.turnstile?.render(form.querySelector<HTMLElement>('.turnstile')!, { sitekey: TURNSTILE_SITE_KEY, size: 'flexible', theme: 'light' });
-    };
-    if (window.turnstile) {
-      renderWidget();
-    } else {
-      const script = document.createElement('script');
-      script.src = TURNSTILE_SCRIPT;
-      script.addEventListener('load', renderWidget);
-      document.head.append(script);
-    }
-    document.addEventListener('astro:before-swap', () => { if (widgetId) window.turnstile?.remove(widgetId); }, { once: true });
-
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (widgetId && !widgetFailed && !new FormData(form).get('cf-turnstile-response')) {
+        errorEl.textContent = 'Still checking, please wait a moment.';
+        errorEl.hidden = false;
+        return;
+      }
+
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending…';
       errorEl.hidden = true;
@@ -294,16 +286,36 @@ import Footer from '../components/Footer.astro';
         form.hidden = true;
         successEl.hidden = false;
       } catch {
-        // A token works once, so every retry needs a new one.
-        if (widgetId) window.turnstile?.reset(widgetId);
         errorEl.textContent = error;
         errorEl.hidden = false;
         submitBtn.disabled = false;
         submitBtn.textContent = 'Send Message';
+        // A token works once, so every retry needs a new one.
+        if (widgetId) window.turnstile?.reset(widgetId);
       }
     });
+
+    const renderWidget = () => {
+      if (!form.isConnected) return;
+      widgetId = window.turnstile?.render(form.querySelector<HTMLElement>('.turnstile')!, {
+        sitekey: TURNSTILE_SITE_KEY,
+        size: 'flexible',
+        theme: 'light',
+        callback: () => { widgetFailed = false; },
+        'error-callback': () => { widgetFailed = true; },
+      });
+    };
+    document.addEventListener('astro:before-swap', () => { if (widgetId) window.turnstile?.remove(widgetId); }, { once: true });
+    if (window.turnstile) {
+      renderWidget();
+    } else {
+      const script = document.createElement('script');
+      script.src = TURNSTILE_SCRIPT;
+      script.addEventListener('load', renderWidget);
+      document.head.append(script);
+    }
   }
 
-  initForm();
   document.addEventListener('astro:page-load', initForm);
+  initForm();
 </script>
